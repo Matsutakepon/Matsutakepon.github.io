@@ -175,12 +175,11 @@
 
       function moveCamera(point, progress) {
         const departure = smooth((progress - .08) / .22);
-        const arrival = smooth((progress - .84) / .16);
-        const zoom = mix(mix(2.35, 2, departure), 1, arrival);
+        const zoom = mix(2.35, 2, departure);
         const width = 1000 / zoom;
         const height = 1049 / zoom;
-        const x = mix(mix(790, point.x, departure), 500, arrival);
-        const y = mix(mix(156, point.y, departure), 524.5, arrival);
+        const x = mix(790, point.x, departure);
+        const y = mix(156, point.y, departure);
         map.setAttribute('viewBox', [x - width / 2, y - height / 2, width, height].join(' '));
       }
 
