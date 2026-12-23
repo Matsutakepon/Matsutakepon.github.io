@@ -12,17 +12,37 @@
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=24">
   <style>
-    #neko .app-visual .screen{aspect-ratio:49 / 100;object-fit:cover}
     #journey .journey-map{height:calc(100% - 2 * var(--map-gutter) - 58px)}
     .journey-caption{position:absolute;inset:auto var(--map-gutter) var(--map-gutter);padding:10px 0 0;border-top:1px solid var(--line);text-align:center;font-size:clamp(.875rem,2.8vw,1rem);line-height:1.5}
     .journey-caption p{margin:0}
     .journey-caption strong{margin-inline-end:.65em;font-variant-numeric:tabular-nums}
-    #voice-memo{background:#e6ece6}
-    #voice-memo::before{background:#dce8df}
-    #voice-memo .nail-card{background:#eef3ee}
-    #voice-memo .nail-gallery{background:#d5e3da}
-    #voice-memo .nail-gallery::before{display:none}
     @media(prefers-reduced-motion:reduce){#journey .journey-map{height:calc(100% - 2 * var(--map-gutter) - 90px)}}
+    .works-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;font-weight:700}
+    .works-overview{padding-block:clamp(3.5rem,8vw,7rem);scroll-margin-top:1rem;border-top:1px solid var(--line)}
+    .works-overview h2{margin:0 0 1.4rem;font-size:clamp(1.8rem,4vw,3rem);line-height:1.2}
+    .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+    .work-tile{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#fffdf7;overflow:hidden;scroll-margin-top:1rem}
+    .work-tile-intro{display:grid;grid-template-columns:clamp(5rem,10vw,6.5rem) minmax(0,1fr);gap:clamp(.75rem,2vw,1.25rem);align-items:center;padding:clamp(.75rem,2vw,1.25rem)}
+    .work-shot{margin:0;min-width:0;aspect-ratio:1/1.9;display:grid;place-items:center;border-radius:.65rem;background:#e1eadc;overflow:hidden}
+    .work-shot img{display:block;max-width:100%;width:100%;height:100%;min-height:0;object-fit:contain}
+    #reward .work-shot{background:#f4deeb}#nail .work-shot{background:#efdeda}#voice-memo .work-shot{background:#dce8df}
+    .work-tile-copy h3{margin:0 0 .4rem;font-size:clamp(1.13rem,2.1vw,1.5rem);line-height:1.25;overflow-wrap:anywhere}
+    .work-tile-copy p{margin:0;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+    .work-tile-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+    .work-tile-actions :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:.35rem .65rem;border:1px solid #627169;border-radius:.45rem;background:transparent;color:var(--ink);font:inherit;font-size:.875rem;font-weight:700;line-height:1.3;cursor:pointer;text-align:start}
+    .work-tile-actions :is(a,button):hover,.work-details summary:hover{background:#edf0e8}
+    :is(.works-overview,.profile) :is(a,button,summary):focus-visible{outline:3px solid #1759a4;outline-offset:2px}
+    .work-details{border-top:1px solid var(--line)}
+    .work-details summary{cursor:pointer;min-height:44px;padding:.72rem 1rem;font-size:.9375rem;font-weight:700}
+    .work-details summary:focus-visible{outline-offset:-4px}
+    .work-details-body{padding:0 1rem 1rem;font-size:1rem;line-height:1.6}
+    .work-details-body h4{margin:1rem 0 .35rem;font-size:1rem}
+    .work-details-body ul{margin:0;padding-inline-start:1.35rem}
+    .work-details-body .tech-stack{margin:0}
+    .work-details-body .tech-stack span,.work-details-body .engineering-list li,.work-details-body .engineering-list strong{font-size:inherit}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media(max-width:700px){.works-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important} .works-overview *{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -40,6 +60,7 @@
         <div class="profile-copy">
           <p class="profile-lead">基幹業務システムのITエンジニアとして約5年、開発や運用に携わりました。その後は人事・採用へ移り、スタートアップから大手コンサルティングファームまで、幅広い企業の採用を支援してきました。</p>
           <p>現在はProgateでタレントコンシェルジュとして、学習者の方々をサポートしています。個人でも、日々の生活で「こういうものが欲しい」と思ったことをきっかけに、iPhoneアプリやWebアプリをつくっています。</p>
+          <a class="works-jump" href="#works">つくったものを見る</a>
           <dl class="career-list">
             <div><dt>ITエンジニア</dt><dd>基幹業務システムの開発・運用／約5年</dd></div>
             <div><dt>人事・採用</dt><dd>スタートアップから大手コンサルまで採用を支援</dd></div>
@@ -89,47 +110,94 @@
         <article class="cat-card"><div class="cat-portrait"><img src="assets/tororo-sketch-v2.png" alt="とろろのスケッチ画"></div><div class="cat-info"><h2>とろろ</h2><p>作業中にキーボードの上に座りに来るくらい甘えん坊。</p></div></article>
       </div>
     </section>
-    <div class="works-title shell" id="works"><p class="section-kicker">WORKS</p><h1>つくったもの</h1></div>
-    <section class="work" id="neko"><div class="shell"><article class="project-card">
-      <div class="app-visual"><img class="screen screen-back" src="assets/nekotecho-v2-care.jpg" alt="ねこ手帳2.0の歯みがきガイド" loading="lazy" width="360" height="780"><img class="screen screen-front" src="assets/nekotecho-v2-today.jpg" alt="ねこ手帳2.0の今日のお世話画面" loading="lazy" width="360" height="780"></div>
-      <div class="project-copy"><div class="meta"><span>iPhone</span><span>公開中</span><span>個人制作</span></div><h2>ねこの暮らし手帳</h2>
-        <p>二匹との暮らしをきっかけにつくった、猫ごとのお世話と健康をまとめて残せる記録アプリです。</p>
-        <h3>バージョン2.0</h3><ul><li>歯みがきや健康診断など、8つのお世話に「やり方」ガイドを追加</li><li>年齢・猫種・お世話の記録に合わせた「今日のヒント」</li><li>健康診断の準備ガイドから、診察用まとめを開けるように</li></ul>
-        <h3>主な機能</h3><ul><li>お世話・体重・食事・投薬・通院を猫ごとに記録</li><li>カレンダーとグラフで変化を振り返る</li><li>ウィジェット操作、診察用PDF、暗号化バックアップ</li></ul>
-        <h3>技術構成</h3><div class="tech-stack" aria-label="使用技術"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Capacitor 8</span><span>SQLite</span><span>SwiftUI</span><span>WidgetKit</span><span>Vitest</span></div>
-        <h3>設計のポイント</h3><ul class="engineering-list"><li><strong>端末内で完結</strong> — SQLiteとアプリ専用領域へ保存し、写真を含むバックアップはAES-256-GCMで暗号化。</li><li><strong>WebとiOSの連携</strong> — React／TypeScriptをCapacitorでiOS化し、通知・生体認証・共有機能へ接続。</li><li><strong>ウィジェット連携</strong> — SwiftUI／WidgetKitとApp Groupを使い、操作履歴をSQLiteへ安全に反映。</li></ul>
-        <div class="project-actions"><button class="project-link mock-open" type="button" data-mock="neko" aria-haspopup="dialog">モックアップを見る <span aria-hidden="true">＋</span></button><a class="project-link" href="https://apps.apple.com/jp/app/%E3%81%AD%E3%81%93%E3%81%AE%E6%9A%AE%E3%82%89%E3%81%97%E6%89%8B%E5%B8%B3-%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%A8%E5%81%A5%E5%BA%B7%E8%A8%98%E9%8C%B2/id6797259554" target="_blank" rel="noreferrer">App Storeで見る <span aria-hidden="true">↗</span></a></div>
+    <section class="works-overview shell" id="works" aria-labelledby="works-heading">
+      <h2 id="works-heading">つくったもの</h2>
+      <div class="works-grid">
+        <article class="work-tile" id="neko" aria-labelledby="neko-title">
+          <div class="work-tile-intro">
+            <figure class="work-shot"><img src="assets/nekotecho-v2-today.jpg" alt="今日のお世話と猫ごとの進捗が見える画面" loading="lazy"></figure>
+            <div class="work-tile-copy">
+              <h3 id="neko-title">ねこ手帳</h3>
+              <p>猫ごとのお世話と健康を記録。歯みがきなどのやり方も確認できます。</p>
+              <div class="work-tile-actions">
+                <a href="https://apps.apple.com/jp/app/%E3%81%AD%E3%81%93%E3%81%AE%E6%9A%AE%E3%82%89%E3%81%97%E6%89%8B%E5%B8%B3-%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%A8%E5%81%A5%E5%BA%B7%E8%A8%98%E9%8C%B2/id6797259554" target="_blank" rel="noreferrer" aria-label="ねこ手帳をApp Storeで見る（新しいタブ）">App Store</a>
+                <button class="mock-open" type="button" data-mock="neko" aria-haspopup="dialog" aria-label="ねこ手帳のモックアップを見る">モックアップ</button>
+              </div>
+            </div>
+          </div>
+          <details class="work-details">
+            <summary>詳しく見る<span class="visually-hidden">：ねこ手帳</span></summary>
+            <div class="work-details-body">
+            <h4>バージョン2.0</h4><ul><li>歯みがきや健康診断など、8つのお世話に「やり方」ガイドを追加</li><li>年齢・猫種・お世話の記録に合わせた「今日のヒント」</li><li>健康診断の準備ガイドから、診察用まとめを開けるように</li></ul>
+            <h4>主な機能</h4><ul><li>お世話・体重・食事・投薬・通院を猫ごとに記録</li><li>カレンダーとグラフで変化を振り返る</li><li>ウィジェット操作、診察用PDF、暗号化バックアップ</li></ul>
+            <h4>技術構成</h4><div class="tech-stack" aria-label="使用技術"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Capacitor 8</span><span>SQLite</span><span>SwiftUI</span><span>WidgetKit</span><span>Vitest</span></div>
+            <h4>設計のポイント</h4><ul class="engineering-list"><li><strong>端末内で完結</strong> — SQLiteとアプリ専用領域へ保存し、写真を含むバックアップはAES-256-GCMで暗号化。</li><li><strong>WebとiOSの連携</strong> — React／TypeScriptをCapacitorでiOS化し、通知・生体認証・共有機能へ接続。</li><li><strong>ウィジェット連携</strong> — SwiftUI／WidgetKitとApp Groupを使い、操作履歴をSQLiteへ安全に反映。</li></ul>
+            </div>
+          </details>
+        </article>
+        <article class="work-tile" id="reward" aria-labelledby="reward-title">
+          <div class="work-tile-intro">
+            <figure class="work-shot"><img src="assets/reward-calendar-home.jpg" alt="達成した日がスタンプで並ぶカレンダー" loading="lazy"></figure>
+            <div class="work-tile-copy">
+              <h3 id="reward-title">Reward Calendar</h3>
+              <p>できた日にスタンプを押し、たまったポイントをご褒美に交換できます。</p>
+              <div class="work-tile-actions">
+                <a href="https://apps.apple.com/jp/app/reward-calendar/id6797688658" target="_blank" rel="noreferrer" aria-label="Reward CalendarをApp Storeで見る（新しいタブ）">App Store</a>
+                <button class="mock-open" type="button" data-mock="reward" aria-haspopup="dialog" aria-label="Reward Calendarのモックアップを見る">モックアップ</button>
+              </div>
+            </div>
+          </div>
+          <details class="work-details">
+            <summary>詳しく見る<span class="visually-hidden">：Reward Calendar</span></summary>
+            <div class="work-details-body">
+            <h4>主な機能</h4><ul><li>目標、連続達成日数、月間達成率を記録</li><li>ポイントをご褒美・スタンプ・テーマと交換</li><li>フォトログ、通知、バックアップ・復元</li></ul>
+            <h4>技術構成</h4><div class="tech-stack" aria-label="使用技術"><span>Swift</span><span>SwiftUI</span><span>SQLite3</span><span>UIKit</span><span>UserNotifications</span><span>Canvas</span><span>XCTest</span><span>iOS 17+</span></div>
+            <h4>設計のポイント</h4><ul class="engineering-list"><li><strong>ポイントの整合性</strong> — 達成・交換・購入をSQLiteの台帳とトランザクションで管理。</li><li><strong>達成時の体験</strong> — CanvasとTimelineViewの紙吹雪・花火に、触覚フィードバックを連動。</li><li><strong>安全な保存</strong> — 写真を軽量化して管理し、検証付きバックアップと失敗時のロールバックに対応。</li></ul>
+            </div>
+          </details>
+        </article>
+        <article class="work-tile" id="nail" aria-labelledby="nail-title">
+          <div class="work-tile-intro">
+            <figure class="work-shot"><img src="assets/nail-simulator-colors-cropped.jpg" alt="ネイルの色を選んで試着する画面" loading="lazy"></figure>
+            <div class="work-tile-copy">
+              <h3 id="nail-title">Naile</h3>
+              <p>ネイルの色やパーツを組み合わせて、手元の写真で仕上がりを試せます。</p>
+              <div class="work-tile-actions">
+                <a href="https://apps.apple.com/jp/app/naile/id6813892235" target="_blank" rel="noreferrer" aria-label="NaileをApp Storeで見る（新しいタブ）">App Store</a>
+                <button class="mock-open" type="button" data-mock="naile" aria-haspopup="dialog" aria-label="Naileのモックアップを見る">モックアップ</button>
+              </div>
+            </div>
+          </div>
+          <details class="work-details">
+            <summary>詳しく見る<span class="visually-hidden">：Naile</span></summary>
+            <div class="work-details-body">
+            <h4>主な機能</h4><ul><li>カラー、フレンチ、グラデーション、柄、質感を調整</li><li>爪ごとの描画とパーツ配置、取り消し・やり直し</li><li>カメラ・写真上への試着、デザイン保存と画像共有</li></ul>
+            <h4>技術構成</h4><div class="tech-stack" aria-label="使用技術"><span>Swift 6</span><span>SwiftUI</span><span>WebKit</span><span>JavaScript</span><span>Canvas</span><span>Vision</span><span>Core ML</span><span>iOS 17+</span></div>
+            <h4>設計のポイント</h4><ul class="engineering-list"><li><strong>ハイブリッド構成</strong> — Webの編集UIをアプリへ同梱し、WKWebViewのメッセージ経由でiOS機能と接続。</li><li><strong>端末内AI処理</strong> — Visionの手指推定とCore MLの爪領域検出で、写真上の位置合わせを端末内で実行。</li><li><strong>細かな編集操作</strong> — Canvas上で指別アート、パーツの位置・色・質感・サイズを管理し、保存と画像共有に対応。</li></ul>
+            </div>
+          </details>
+        </article>
+        <article class="work-tile" id="voice-memo" aria-labelledby="voice-memo-title">
+          <div class="work-tile-intro">
+            <figure class="work-shot"><img src="assets/voice-memo-list.jpg" alt="品目と数量が並ぶ買い物リスト" loading="lazy"></figure>
+            <div class="work-tile-copy">
+              <h3 id="voice-memo-title">声で買い物メモ</h3>
+              <p>「牛乳2本、卵」と話すと、品目と数量が入った買い物リストになります。</p>
+              <div class="work-tile-actions">
+                <a href="https://apps.apple.com/jp/app/id6835630996" target="_blank" rel="noreferrer" aria-label="声で買い物メモをApp Storeで見る（新しいタブ）">App Store</a>
+              </div>
+            </div>
+          </div>
+          <details class="work-details">
+            <summary>詳しく見る<span class="visually-hidden">：声で買い物メモ</span></summary>
+            <div class="work-details-body">
+            <h4>主な機能</h4><ul><li>音声やキーボードで追加し、数量を調整</li><li>買ったものにチェック。過去のメモや品目も検索</li><li>よく使う商品名を辞書に登録</li></ul>
+            <h4>設計のポイント</h4><ul class="engineering-list"><li>AppleのSpeechで日本語を認識し、Swiftのルールで品目と数量を分けます。</li></ul>
+            </div>
+          </details>
+        </article>
       </div>
-    </article></div></section>
-    <section class="reward" id="reward"><div class="shell"><article class="reward-card">
-      <div class="reward-gallery"><img class="reward-screen reward-screen-one" src="assets/reward-calendar-home.jpg" alt="Reward Calendarのカレンダー画面"><img class="reward-screen reward-screen-two" src="assets/reward-calendar-progress.jpg" alt="Reward Calendarの達成率とご褒美画面"><img class="reward-screen reward-screen-three" src="assets/reward-calendar-shop.jpg" alt="Reward Calendarのスタンプショップ画面"></div>
-      <div class="project-copy"><div class="meta"><span>iPhone</span><span>公開中</span><span>個人制作</span></div><h2>Reward Calendar</h2>
-        <p>小さな目標の達成をスタンプで記録し、ポイントと自分へのご褒美につなげる習慣化アプリです。</p>
-        <h3>主な機能</h3><ul><li>目標、連続達成日数、月間達成率を記録</li><li>ポイントをご褒美・スタンプ・テーマと交換</li><li>フォトログ、通知、バックアップ・復元</li></ul>
-        <h3>技術構成</h3><div class="tech-stack" aria-label="使用技術"><span>Swift</span><span>SwiftUI</span><span>SQLite3</span><span>UIKit</span><span>UserNotifications</span><span>Canvas</span><span>XCTest</span><span>iOS 17+</span></div>
-        <h3>設計のポイント</h3><ul class="engineering-list"><li><strong>ポイントの整合性</strong> — 達成・交換・購入をSQLiteの台帳とトランザクションで管理。</li><li><strong>達成時の体験</strong> — CanvasとTimelineViewの紙吹雪・花火に、触覚フィードバックを連動。</li><li><strong>安全な保存</strong> — 写真を軽量化して管理し、検証付きバックアップと失敗時のロールバックに対応。</li></ul>
-        <div class="project-actions"><button class="project-link mock-open" type="button" data-mock="reward" aria-haspopup="dialog">モックアップを見る <span aria-hidden="true">＋</span></button><a class="project-link" href="https://apps.apple.com/jp/app/reward-calendar/id6797688658" target="_blank" rel="noreferrer">App Storeで見る <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </article></div></section>
-    <section class="nail" id="nail"><div class="shell"><article class="nail-card">
-      <div class="nail-gallery"><img class="nail-screen nail-screen-back" src="assets/nail-simulator-colors-cropped.jpg" alt="ネイルシミュレーターのカラー選択画面"><img class="nail-screen nail-screen-front" src="assets/nail-simulator-parts-cropped.jpg" alt="ネイルシミュレーターのパーツ配置画面"></div>
-      <div class="project-copy"><div class="meta"><span>iPhone</span><span>公開中</span><span>個人制作</span></div><h2>Naile</h2>
-        <p>色・質感・アート・パーツを組み合わせ、手元写真でも仕上がりを試せるネイルデザインアプリです。</p>
-        <h3>主な機能</h3><ul><li>カラー、フレンチ、グラデーション、柄、質感を調整</li><li>爪ごとの描画とパーツ配置、取り消し・やり直し</li><li>カメラ・写真上への試着、デザイン保存と画像共有</li></ul>
-        <h3>技術構成</h3><div class="tech-stack" aria-label="使用技術"><span>Swift 6</span><span>SwiftUI</span><span>WebKit</span><span>JavaScript</span><span>Canvas</span><span>Vision</span><span>Core ML</span><span>iOS 17+</span></div>
-        <h3>設計のポイント</h3><ul class="engineering-list"><li><strong>ハイブリッド構成</strong> — Webの編集UIをアプリへ同梱し、WKWebViewのメッセージ経由でiOS機能と接続。</li><li><strong>端末内AI処理</strong> — Visionの手指推定とCore MLの爪領域検出で、写真上の位置合わせを端末内で実行。</li><li><strong>細かな編集操作</strong> — Canvas上で指別アート、パーツの位置・色・質感・サイズを管理し、保存と画像共有に対応。</li></ul>
-        <div class="project-actions"><button class="project-link mock-open" type="button" data-mock="naile" aria-haspopup="dialog">モックアップを見る <span aria-hidden="true">＋</span></button><a class="project-link" href="https://apps.apple.com/jp/app/naile/id6813892235" target="_blank" rel="noreferrer">App Storeで見る <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </article></div></section>
-    <section class="nail" id="voice-memo"><div class="shell"><article class="nail-card">
-      <div class="nail-gallery"><img class="nail-screen nail-screen-back" src="assets/voice-memo-home.jpg" alt="声で買い物メモの履歴画面" loading="lazy" width="360" height="780"><img class="nail-screen nail-screen-front" src="assets/voice-memo-list.jpg" alt="品目と数量を並べた買い物リスト" loading="lazy" width="360" height="780"></div>
-      <div class="project-copy"><div class="meta"><span>iPhone</span><span>公開中</span><span>個人制作</span></div><h2>声で買い物メモ</h2>
-        <p>「牛乳2本、卵、食パン」と話すだけで、品目ごとの買い物リストができるアプリです。</p>
-        <h3>主な機能</h3><ul><li>音声やキーボードで追加し、数量を調整</li><li>買ったものにチェック。過去のメモや品目も検索</li><li>よく使う商品名を辞書に登録</li></ul>
-        <h3>設計のポイント</h3><ul class="engineering-list"><li>AppleのSpeechで日本語を認識し、Swiftのルールで品目と数量を分けます。</li></ul>
-        <div class="project-actions"><a class="project-link" href="https://apps.apple.com/jp/app/id6835630996" target="_blank" rel="noreferrer">App Storeで見る</a></div>
-      </div>
-    </article></div></section>
+    </section>
   </main>
 
   <div class="mock-modal" id="mockModal" hidden>
