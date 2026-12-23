@@ -16,6 +16,11 @@
     .journey-caption{position:absolute;inset:auto var(--map-gutter) var(--map-gutter);padding:10px 0 0;border-top:1px solid var(--line);text-align:center;font-size:clamp(.875rem,2.8vw,1rem);line-height:1.5}
     .journey-caption p{margin:0}
     .journey-caption strong{margin-inline-end:.65em;font-variant-numeric:tabular-nums}
+    #voice-memo{background:#e6ece6}
+    #voice-memo::before{background:#dce8df}
+    #voice-memo .nail-card{background:#eef3ee}
+    #voice-memo .nail-gallery{background:#d5e3da}
+    #voice-memo .nail-gallery::before{display:none}
     @media(prefers-reduced-motion:reduce){#journey .journey-map{height:calc(100% - 2 * var(--map-gutter) - 90px)}}
   </style>
 </head>
@@ -85,9 +90,10 @@
     </section>
     <div class="works-title shell" id="works"><p class="section-kicker">WORKS</p><h1>つくったもの</h1></div>
     <section class="work" id="neko"><div class="shell"><article class="project-card">
-      <div class="app-visual"><img class="screen screen-back" src="assets/neko-techo-timer.png" alt="ねこの暮らし手帳の遊びタイマー画面"><img class="screen screen-front" src="assets/neko-techo-home.png" alt="ねこの暮らし手帳のホーム画面"></div>
+      <div class="app-visual"><img class="screen screen-back" src="assets/nekotecho-v2-care.jpg" alt="ねこ手帳2.0の歯みがきガイド" loading="lazy" width="360" height="780"><img class="screen screen-front" src="assets/nekotecho-v2-today.jpg" alt="ねこ手帳2.0の今日のお世話画面" loading="lazy" width="360" height="780"></div>
       <div class="project-copy"><div class="meta"><span>iPhone</span><span>公開中</span><span>個人制作</span></div><h2>ねこの暮らし手帳</h2>
         <p>二匹との暮らしをきっかけにつくった、猫ごとのお世話と健康をまとめて残せる記録アプリです。</p>
+        <h3>バージョン2.0</h3><ul><li>歯みがきや健康診断など、8つのお世話に「やり方」ガイドを追加</li><li>年齢・猫種・お世話の記録に合わせた「今日のヒント」</li><li>健康診断の準備ガイドから、診察用まとめを開けるように</li></ul>
         <h3>主な機能</h3><ul><li>お世話・体重・食事・投薬・通院を猫ごとに記録</li><li>カレンダーとグラフで変化を振り返る</li><li>ウィジェット操作、診察用PDF、暗号化バックアップ</li></ul>
         <h3>技術構成</h3><div class="tech-stack" aria-label="使用技術"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Capacitor 8</span><span>SQLite</span><span>SwiftUI</span><span>WidgetKit</span><span>Vitest</span></div>
         <h3>設計のポイント</h3><ul class="engineering-list"><li><strong>端末内で完結</strong> — SQLiteとアプリ専用領域へ保存し、写真を含むバックアップはAES-256-GCMで暗号化。</li><li><strong>WebとiOSの連携</strong> — React／TypeScriptをCapacitorでiOS化し、通知・生体認証・共有機能へ接続。</li><li><strong>ウィジェット連携</strong> — SwiftUI／WidgetKitとApp Groupを使い、操作履歴をSQLiteへ安全に反映。</li></ul>
@@ -114,6 +120,15 @@
         <div class="project-actions"><button class="project-link mock-open" type="button" data-mock="naile" aria-haspopup="dialog">モックアップを見る <span aria-hidden="true">＋</span></button><a class="project-link" href="https://apps.apple.com/jp/app/naile/id6813892235" target="_blank" rel="noreferrer">App Storeで見る <span aria-hidden="true">↗</span></a></div>
       </div>
     </article></div></section>
+    <section class="nail" id="voice-memo"><div class="shell"><article class="nail-card">
+      <div class="nail-gallery"><img class="nail-screen nail-screen-back" src="assets/voice-memo-home.jpg" alt="声で買い物メモの履歴画面" loading="lazy" width="360" height="780"><img class="nail-screen nail-screen-front" src="assets/voice-memo-list.jpg" alt="品目と数量を並べた買い物リスト" loading="lazy" width="360" height="780"></div>
+      <div class="project-copy"><div class="meta"><span>iPhone</span><span>公開中</span><span>個人制作</span></div><h2>声で買い物メモ</h2>
+        <p>「牛乳2本、卵、食パン」と話すだけで、品目ごとの買い物リストができるアプリです。</p>
+        <h3>主な機能</h3><ul><li>音声やキーボードで追加し、数量を調整</li><li>買ったものにチェック。過去のメモや品目も検索</li><li>よく使う商品名を辞書に登録</li></ul>
+        <h3>設計のポイント</h3><ul class="engineering-list"><li>AppleのSpeechで日本語を認識し、Swiftのルールで品目と数量を分けます。</li></ul>
+        <div class="project-actions"><a class="project-link" href="https://apps.apple.com/jp/app/id6835630996" target="_blank" rel="noreferrer">App Storeで見る</a></div>
+      </div>
+    </article></div></section>
   </main>
 
   <div class="mock-modal" id="mockModal" hidden>
@@ -138,12 +153,13 @@
       const journey = document.querySelector('#journey');
       const plane = journey?.querySelector('.journey-plane');
       const mapFrame = journey?.querySelector('.journey-map-wrap');
+      const map = journey?.querySelector('.journey-map');
       const captions = journey?.querySelectorAll('[data-caption]');
       const routes = [
         journey?.querySelector('#routeHokkaidoTokyo'),
         journey?.querySelector('#routeTokyoNiigata')
       ];
-      if (!journey || !mapFrame || !plane || routes.some((route) => !route)) return;
+      if (!journey || !mapFrame || !map || !plane || routes.some((route) => !route)) return;
 
       let animationFrame = 0;
       let currentStop = '';
@@ -151,6 +167,22 @@
 
       const clamp = (value) => Math.max(0, Math.min(1, value));
       const ease = (value) => 1 - Math.pow(1 - clamp(value), 3);
+      const mix = (from, to, t) => from + (to - from) * t;
+      const smooth = (value) => {
+        const t = clamp(value);
+        return t * t * (3 - 2 * t);
+      };
+
+      function moveCamera(point, progress) {
+        const departure = smooth((progress - .08) / .22);
+        const arrival = smooth((progress - .84) / .16);
+        const zoom = mix(mix(2.35, 2, departure), 1, arrival);
+        const width = 1000 / zoom;
+        const height = 1049 / zoom;
+        const x = mix(mix(790, point.x, departure), 500, arrival);
+        const y = mix(mix(156, point.y, departure), 524.5, arrival);
+        map.setAttribute('viewBox', [x - width / 2, y - height / 2, width, height].join(' '));
+      }
 
       function setStop(name) {
         if (name === currentStop) return;
@@ -180,6 +212,7 @@
         const angle = Math.atan2(next.y - previous.y, next.x - previous.x) * 180 / Math.PI;
         plane.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle + 90})`);
         plane.classList.add('flying');
+        return point;
       }
 
       function render() {
@@ -188,30 +221,32 @@
         const stickyTop = parseFloat(getComputedStyle(mapFrame).top) || 0;
         const progress = clamp((stickyTop - rect.top) / travel);
         plane.classList.remove('flying');
+        let point;
 
         if (progress < .08) {
           setStop('hokkaido');
           drawRoute(0, 0); drawRoute(1, 0);
-          movePlane(routes[0], 0);
+          point = movePlane(routes[0], 0);
         } else if (progress < .52) {
           setStop('hokkaido');
           const routeProgress = drawRoute(0, (progress - .08) / .44);
           drawRoute(1, 0);
-          movePlane(routes[0], routeProgress);
+          point = movePlane(routes[0], routeProgress);
         } else if (progress < .64) {
           setStop('tokyo');
           drawRoute(0, 1); drawRoute(1, 0);
-          movePlane(routes[0], 1);
+          point = movePlane(routes[0], 1);
         } else if (progress < .94) {
           setStop('tokyo');
           drawRoute(0, 1);
           const routeProgress = drawRoute(1, (progress - .64) / .30);
-          movePlane(routes[1], routeProgress);
+          point = movePlane(routes[1], routeProgress);
         } else {
           setStop('niigata');
           drawRoute(0, 1); drawRoute(1, 1);
-          movePlane(routes[1], 1);
+          point = movePlane(routes[1], 1);
         }
+        moveCamera(point, progress);
       }
 
       if (reducedMotion) {
