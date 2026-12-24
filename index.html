@@ -25,8 +25,6 @@
     .work-tile-intro{display:grid;grid-template-columns:clamp(5rem,10vw,6.5rem) minmax(0,1fr);gap:clamp(.75rem,2vw,1.25rem);align-items:center;padding:clamp(.75rem,2vw,1.25rem)}
     .work-shot{margin:0;min-width:0;aspect-ratio:1/1.9;display:grid;place-items:center;border-radius:.65rem;background:#e1eadc;overflow:hidden}
     .work-shot img{display:block;max-width:100%;width:100%;height:100%;min-height:0;object-fit:contain}
-    #reward .work-shot{background:#f4deeb}#nail .work-shot{background:#efdeda}#voice-memo .work-shot{background:#dce8df}
-    .work-tile-copy h3{margin:0 0 .4rem;font-size:clamp(1.13rem,2.1vw,1.5rem);line-height:1.25;overflow-wrap:anywhere}
     .work-tile-copy p{margin:0;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
     .work-tile-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
     .work-tile-actions :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:.35rem .65rem;border:1px solid #627169;border-radius:.45rem;background:transparent;color:var(--ink);font:inherit;font-size:.875rem;font-weight:700;line-height:1.3;cursor:pointer;text-align:start}
@@ -43,6 +41,26 @@
     .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     @media(max-width:700px){.works-grid{grid-template-columns:minmax(0,1fr)}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important} .works-overview *{animation:none!important;transition:none!important}}
+    #cats .cat-portrait{position:relative;border:1px solid var(--line);border-radius:.65rem}
+    #cats .cat-info{display:block;padding:1rem 0;border-color:var(--line)}
+    #cats .cat-info p{font-size:1rem}
+    .cat-nameplate{position:absolute;z-index:1;inset:auto auto clamp(.75rem,3vw,1.6rem) clamp(.75rem,4vw,2rem);margin:0;padding:.45rem 1rem .45rem 1.45rem;color:#34281c;background:#fff5db;border:1px solid #8e7458;border-radius:.15rem;font:700 clamp(1.1rem,2.7vw,1.65rem)/1.3 "Yu Mincho",serif;letter-spacing:.06em;box-shadow:2px 4px 0 #45362326;transform:rotate(-5deg)}
+    .cat-nameplate::before{content:"";position:absolute;left:.5rem;top:50%;width:.35rem;height:.35rem;border:1px solid #8e7458;border-radius:50%;background:#e4ce9f;transform:translateY(-50%)}
+    .cat-card:nth-child(2) .cat-nameplate{left:auto;right:clamp(.75rem,4vw,2rem);transform:rotate(4deg)}
+    .works-grid{gap:1.6rem clamp(1rem,3vw,2rem)}
+    .work-tile{--folder:#dbe8c7;--folder-edge:#788864;--folder-paper:#fbf9ef;position:relative;overflow:visible;border:0;border-radius:0;background:transparent}
+    #reward.work-tile{--folder:#f0cad9;--folder-edge:#a36f83}
+    #nail.work-tile{--folder:#edccab;--folder-edge:#a47752}
+    #voice-memo.work-tile{--folder:#cce4df;--folder-edge:#608b84}
+    .folder-tab{position:relative;isolation:isolate;display:table;max-width:calc(100% - 2rem);margin:0 0 -1px;padding:.55rem 1rem .52rem;color:var(--ink);background:var(--folder);border:1px solid var(--folder-edge);border-bottom:0;border-radius:.65rem .45rem 0 0;font-size:clamp(1.12rem,2vw,1.45rem);line-height:1.25;overflow-wrap:anywhere;z-index:1}
+    .folder-tab::after{content:"";position:absolute;z-index:-1;bottom:0;top:-1px;right:-.78rem;width:1.05rem;background:var(--folder);border:1px solid var(--folder-edge);border-bottom:0;border-left:0;border-radius:0 .38rem 0 0;transform:skew(22deg);transform-origin:bottom right}
+    .work-tile-intro{min-height:clamp(9.5rem,17vw,12rem);padding:clamp(.8rem,2vw,1.25rem);border:1px solid var(--folder-edge);border-bottom:0;border-radius:0 .8rem 0 0;background:var(--folder)}
+    .work-shot{background:var(--folder-paper);border:1px solid #17211c33;border-radius:.45rem;box-shadow:2px 3px 0 #17211c26;transform:rotate(-3deg)}
+    .work-tile:nth-child(even) .work-shot{transform:rotate(3deg)}
+    .work-tile-actions :is(a,button){background:var(--folder-paper);border-color:var(--folder-edge)}
+    .work-details{background:var(--folder-paper);border:1px solid var(--folder-edge);border-radius:0 0 .8rem .8rem;box-shadow:0 3px 0 color-mix(in srgb,var(--folder-edge) 24%,transparent)}
+    @media(max-width:700px){.works-grid{gap:1.25rem}}
+    @media(forced-colors:active){.cat-nameplate,.folder-tab,.folder-tab::after,.work-tile-intro,.work-details{border-color:CanvasText}}
   </style>
 </head>
 <body>
@@ -101,18 +119,18 @@
     <section class="cats shell" id="cats">
       <div class="section-head"><p class="section-kicker">CATS</p><h1>まつたけととろろ</h1></div>
       <div class="cat-grid">
-        <article class="cat-card"><div class="cat-portrait"><img src="assets/matsutake-sketch.png" alt="まつたけのスケッチ画"></div><div class="cat-info"><h2>まつたけ</h2><p>毎朝4時ごろに起こしにくる、優しい性格。</p></div></article>
-        <article class="cat-card"><div class="cat-portrait"><img src="assets/tororo-sketch-v2.png" alt="とろろのスケッチ画"></div><div class="cat-info"><h2>とろろ</h2><p>作業中にキーボードの上に座りに来るくらい甘えん坊。</p></div></article>
+        <article class="cat-card"><div class="cat-portrait"><img src="assets/matsutake-sketch.png" alt="まつたけのスケッチ画"><h2 class="cat-nameplate">まつたけ</h2></div><div class="cat-info"><p>毎朝4時ごろに起こしにくる、優しい性格。</p></div></article>
+        <article class="cat-card"><div class="cat-portrait"><img src="assets/tororo-sketch-v2.png" alt="とろろのスケッチ画"><h2 class="cat-nameplate">とろろ</h2></div><div class="cat-info"><p>作業中にキーボードの上に座りに来るくらい甘えん坊。</p></div></article>
       </div>
     </section>
     <section class="works-overview shell" id="works" aria-labelledby="works-heading">
       <h2 id="works-heading">つくったもの</h2>
       <div class="works-grid">
         <article class="work-tile" id="neko" aria-labelledby="neko-title">
+          <h3 class="folder-tab" id="neko-title">ねこ手帳</h3>
           <div class="work-tile-intro">
             <figure class="work-shot"><img src="assets/nekotecho-v2-today.jpg" alt="今日のお世話と猫ごとの進捗が見える画面" loading="lazy"></figure>
             <div class="work-tile-copy">
-              <h3 id="neko-title">ねこ手帳</h3>
               <p>猫ごとのお世話と健康を記録。歯みがきなどのやり方も確認できます。</p>
               <div class="work-tile-actions">
                 <a href="https://apps.apple.com/jp/app/%E3%81%AD%E3%81%93%E3%81%AE%E6%9A%AE%E3%82%89%E3%81%97%E6%89%8B%E5%B8%B3-%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%A8%E5%81%A5%E5%BA%B7%E8%A8%98%E9%8C%B2/id6797259554" target="_blank" rel="noreferrer" aria-label="ねこ手帳をApp Storeで見る（新しいタブ）">App Store</a>
@@ -131,10 +149,10 @@
           </details>
         </article>
         <article class="work-tile" id="reward" aria-labelledby="reward-title">
+          <h3 class="folder-tab" id="reward-title">Reward Calendar</h3>
           <div class="work-tile-intro">
             <figure class="work-shot"><img src="assets/reward-calendar-home.jpg" alt="達成した日がスタンプで並ぶカレンダー" loading="lazy"></figure>
             <div class="work-tile-copy">
-              <h3 id="reward-title">Reward Calendar</h3>
               <p>できた日にスタンプを押し、たまったポイントをご褒美に交換できます。</p>
               <div class="work-tile-actions">
                 <a href="https://apps.apple.com/jp/app/reward-calendar/id6797688658" target="_blank" rel="noreferrer" aria-label="Reward CalendarをApp Storeで見る（新しいタブ）">App Store</a>
@@ -152,10 +170,10 @@
           </details>
         </article>
         <article class="work-tile" id="nail" aria-labelledby="nail-title">
+          <h3 class="folder-tab" id="nail-title">Naile</h3>
           <div class="work-tile-intro">
             <figure class="work-shot"><img src="assets/nail-simulator-colors-cropped.jpg" alt="ネイルの色を選んで試着する画面" loading="lazy"></figure>
             <div class="work-tile-copy">
-              <h3 id="nail-title">Naile</h3>
               <p>ネイルの色やパーツを組み合わせて、手元の写真で仕上がりを試せます。</p>
               <div class="work-tile-actions">
                 <a href="https://apps.apple.com/jp/app/naile/id6813892235" target="_blank" rel="noreferrer" aria-label="NaileをApp Storeで見る（新しいタブ）">App Store</a>
@@ -173,10 +191,10 @@
           </details>
         </article>
         <article class="work-tile" id="voice-memo" aria-labelledby="voice-memo-title">
+          <h3 class="folder-tab" id="voice-memo-title">声で買い物メモ</h3>
           <div class="work-tile-intro">
             <figure class="work-shot"><img src="assets/voice-memo-list.jpg" alt="品目と数量が並ぶ買い物リスト" loading="lazy"></figure>
             <div class="work-tile-copy">
-              <h3 id="voice-memo-title">声で買い物メモ</h3>
               <p>「牛乳2本、卵」と話すと、品目と数量が入った買い物リストになります。</p>
               <div class="work-tile-actions">
                 <a href="https://apps.apple.com/jp/app/id6835630996" target="_blank" rel="noreferrer" aria-label="声で買い物メモをApp Storeで見る（新しいタブ）">App Store</a>
