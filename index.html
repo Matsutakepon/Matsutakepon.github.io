@@ -17,7 +17,6 @@
     .journey-caption p{margin:0}
     .journey-caption strong{margin-inline-end:.65em;font-variant-numeric:tabular-nums}
     @media(prefers-reduced-motion:reduce){#journey .journey-map{height:calc(100% - 2 * var(--map-gutter) - 90px)}}
-    .works-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;font-weight:700}
     .works-overview{padding-block:clamp(3.5rem,8vw,7rem);scroll-margin-top:1rem;border-top:1px solid var(--line)}
     .works-overview h2{margin:0 0 1.4rem;font-size:clamp(1.8rem,4vw,3rem);line-height:1.2}
     .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
@@ -52,15 +51,29 @@
     #reward.work-tile{--folder:#f0cad9;--folder-edge:#a36f83}
     #nail.work-tile{--folder:#edccab;--folder-edge:#a47752}
     #voice-memo.work-tile{--folder:#cce4df;--folder-edge:#608b84}
-    .folder-tab{position:relative;isolation:isolate;display:table;max-width:calc(100% - 2rem);margin:0 0 -1px;padding:.55rem 1rem .52rem;color:var(--ink);background:var(--folder);border:1px solid var(--folder-edge);border-bottom:0;border-radius:.65rem .45rem 0 0;font-size:clamp(1.12rem,2vw,1.45rem);line-height:1.25;overflow-wrap:anywhere;z-index:1}
-    .folder-tab::after{content:"";position:absolute;z-index:-1;bottom:0;top:-1px;right:-.78rem;width:1.05rem;background:var(--folder);border:1px solid var(--folder-edge);border-bottom:0;border-left:0;border-radius:0 .38rem 0 0;transform:skew(22deg);transform-origin:bottom right}
+    .folder-tab{position:relative;isolation:isolate;display:table;max-width:calc(100% - 2rem);margin:0 0 -1px;padding:.55rem 1rem .52rem;color:var(--ink);background:var(--folder);border:1px solid var(--folder-edge);border-bottom:0;border-radius:.75rem 1.05rem 0 0;font-size:clamp(1.12rem,2vw,1.45rem);line-height:1.25;overflow-wrap:anywhere;z-index:1}
     .work-tile-intro{min-height:clamp(9.5rem,17vw,12rem);padding:clamp(.8rem,2vw,1.25rem);border:1px solid var(--folder-edge);border-bottom:0;border-radius:0 .8rem 0 0;background:var(--folder)}
     .work-shot{background:var(--folder-paper);border:1px solid #17211c33;border-radius:.45rem;box-shadow:2px 3px 0 #17211c26;transform:rotate(-3deg)}
     .work-tile:nth-child(even) .work-shot{transform:rotate(3deg)}
     .work-tile-actions :is(a,button){background:var(--folder-paper);border-color:var(--folder-edge)}
     .work-details{background:var(--folder-paper);border:1px solid var(--folder-edge);border-radius:0 0 .8rem .8rem;box-shadow:0 3px 0 color-mix(in srgb,var(--folder-edge) 24%,transparent)}
     @media(max-width:700px){.works-grid{gap:1.25rem}}
-    @media(forced-colors:active){.cat-nameplate,.folder-tab,.folder-tab::after,.work-tile-intro,.work-details{border-color:CanvasText}}
+    @media(forced-colors:active){.cat-nameplate,.folder-tab,.work-tile-intro,.work-details{border-color:CanvasText}}
+    #profile{padding-block:clamp(1.75rem,4vw,3rem)}
+    #profile .section-head{margin-bottom:clamp(.9rem,2vw,1.4rem)}
+    #profile .section-kicker{margin-bottom:.35rem}
+    #profile .section-head h1{font-size:clamp(1.9rem,4vw,2.85rem);line-height:1.15}
+    #profile .profile-grid{grid-template-columns:clamp(10rem,20vw,15rem) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start;animation:none}
+    #profile .profile-photo{width:100%;max-width:15rem;border-radius:.55rem}
+    #profile .profile-copy{padding-top:0}
+    #profile .profile-copy>p{max-width:none;font-size:1rem;line-height:1.6;margin:0 0 .65rem}
+    #profile .profile-copy .profile-lead{font-size:clamp(1rem,1.6vw,1.15rem)}
+    #profile .career-list{margin:.85rem 0 0}
+    #profile .career-list div{grid-template-columns:clamp(6rem,18vw,9rem) minmax(0,1fr);gap:.65rem;padding:.4rem 0}
+    #profile .career-list dt,#profile .career-list dd{font-size:.875rem}
+    #profile .journey{margin-top:clamp(1.5rem,4vw,3rem)}
+    #cats{padding-block:clamp(1.75rem,5vw,4rem)}
+    @media(max-width:620px){#profile .profile-grid{grid-template-columns:minmax(0,1fr);gap:.75rem}#profile .profile-photo{width:clamp(7rem,28vw,10rem)}}
   </style>
 </head>
 <body>
@@ -73,7 +86,6 @@
         <div class="profile-copy">
           <p class="profile-lead">基幹業務システムのITエンジニアとして約5年、開発や運用に携わりました。その後は人事・採用へ移り、スタートアップから大手コンサルティングファームまで、幅広い企業の採用を支援してきました。</p>
           <p>現在はProgateでタレントコンシェルジュとして、学習者の方々をサポートしています。個人でも、日々の生活で「こういうものが欲しい」と思ったことをきっかけに、iPhoneアプリやWebアプリをつくっています。</p>
-          <a class="works-jump" href="#works">つくったものを見る</a>
           <dl class="career-list">
             <div><dt>ITエンジニア</dt><dd>基幹業務システムの開発・運用／約5年</dd></div>
             <div><dt>人事・採用</dt><dd>スタートアップから大手コンサルまで採用を支援</dd></div>
@@ -116,8 +128,7 @@
         </div>
       </section>
     </section>
-    <section class="cats shell" id="cats">
-      <div class="section-head"><p class="section-kicker">CATS</p><h1>まつたけととろろ</h1></div>
+    <section class="cats shell" id="cats" aria-label="まつたけととろろ">
       <div class="cat-grid">
         <article class="cat-card"><div class="cat-portrait"><img src="assets/matsutake-sketch.png" alt="まつたけのスケッチ画"><h2 class="cat-nameplate">まつたけ</h2></div><div class="cat-info"><p>毎朝4時ごろに起こしにくる、優しい性格。</p></div></article>
         <article class="cat-card"><div class="cat-portrait"><img src="assets/tororo-sketch-v2.png" alt="とろろのスケッチ画"><h2 class="cat-nameplate">とろろ</h2></div><div class="cat-info"><p>作業中にキーボードの上に座りに来るくらい甘えん坊。</p></div></article>
