@@ -74,23 +74,62 @@
     #profile .journey{margin-top:clamp(1.5rem,4vw,3rem)}
     #cats{padding-block:clamp(1.75rem,5vw,4rem)}
     @media(max-width:620px){#profile .profile-grid{grid-template-columns:minmax(0,1fr);gap:.75rem}#profile .profile-photo{width:clamp(7rem,28vw,10rem)}}
+    :root{--desk:#eadbc5;--desk-ink:#322b24;--desk-line:#76654f;--desk-card:#fcfaed;--paper-shadow:0 4px 0 #6b503226,0 12px 24px #55402514}
+    body:has(.desk-stage){background-color:var(--desk);background-image:radial-gradient(#7a624122 .8px,transparent .8px);background-size:13px 13px}
+    .hero-art{width:min(1180px,calc(100% - 32px));margin:1rem auto 0;padding:clamp(.35rem,1vw,.75rem);background:var(--desk-card);border:1px solid var(--desk-line);border-radius:.8rem;box-shadow:var(--paper-shadow)}
+    .hero-art img{border-radius:.35rem}
+    #profile{padding-block:0 clamp(1.25rem,4vw,3rem);border-bottom:0}
+    .desk-stage{min-block-size:100vh;min-block-size:100svh;display:grid;align-items:center;padding-block:clamp(1rem,4vh,3rem);padding-block:clamp(1rem,4svh,3rem)}
+    .desk-profile-sheet{position:relative;padding:clamp(1rem,3vh,2.25rem) clamp(1rem,4vw,3rem);padding-block:clamp(1rem,3svh,2.25rem);background:var(--desk-card);border:1px solid var(--desk-line);border-radius:.75rem;box-shadow:var(--paper-shadow)}
+    .desk-profile-sheet::before{content:"";position:absolute;inset:-.55rem clamp(1rem,4vw,2rem) auto auto;width:.85rem;height:2.5rem;border:2px solid #6c826a;border-bottom-color:transparent;border-radius:1rem;transform:rotate(10deg);pointer-events:none}
+    #profile .section-head{margin-bottom:clamp(.65rem,2svh,1.3rem)}
+    #profile .section-kicker{display:inline-block;margin:0 0 .45rem;padding:.3rem .55rem;background:#d7e8bb;color:#2a3b28;border-radius:.3rem;letter-spacing:.12em}
+    #profile .section-head h1{font-size:clamp(1.65rem,5svh,2.75rem)}
+    #profile .profile-grid{grid-template-columns:clamp(8rem,min(22vw,37vh),16rem) minmax(0,1fr);grid-template-columns:clamp(8rem,min(22vw,37svh),16rem) minmax(0,1fr);gap:clamp(.9rem,3vw,2.25rem);align-items:center}
+    #profile .profile-photo{max-width:none;border:1px solid var(--desk-line);border-radius:.35rem;background:#fffdf7;padding:.35rem;box-shadow:2px 3px 0 #6b503226}
+    #profile .profile-photo img{border-radius:.15rem;transform:none}
+    #profile .career-list{margin-block-start:clamp(.55rem,2svh,1.05rem)}
+    #profile .career-list div{padding-block:clamp(.3rem,1svh,.65rem)}
+    #profile .journey{margin-top:0}
+    #journey .journey-map-wrap{border:1px solid var(--desk-line);border-radius:.6rem;box-shadow:inset 0 0 0 6px #fff9e7,var(--paper-shadow)}
+    #journey .journey-caption{border-top:2px dashed #846f55;padding-block-start:.55rem}
+    #journey .journey-caption strong{display:inline-block;padding:.13rem .4rem;background:#f5cf91;border-radius:.25rem;color:var(--desk-ink)}
+    #cats .cat-grid{gap:clamp(1rem,4vw,2.75rem)}
+    #cats .cat-card{padding:clamp(.45rem,1.4vw,.85rem);background:#fff8e9;border:1px solid var(--desk-line);border-radius:.55rem;box-shadow:var(--paper-shadow)}
+    #cats .cat-card:nth-child(2){background:#edf4e6}
+    #cats .cat-portrait{border-radius:.28rem}
+    #cats .cat-info{padding:.75rem .25rem .3rem;border:0}
+    .works-overview{border:0;padding-block:clamp(2.25rem,6vw,4.5rem)}
+    .works-overview h2{display:table;padding:.35rem .85rem;margin-bottom:1.5rem;background:#f9d491;border:1px solid #8a6940;border-radius:.55rem;box-shadow:2px 3px 0 #8a694033}
+    .work-tile{--folder:#d6e8a9;--folder-edge:#6b8050;--folder-paper:#fff9ed}
+    #reward.work-tile{--folder:#f5c2d7}
+    #nail.work-tile{--folder:#f8cb9e}
+    #voice-memo.work-tile{--folder:#bfe5dd}
+    .work-details{box-shadow:var(--paper-shadow)}
+    @media(max-width:620px){.desk-profile-sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.75rem;padding-inline:.85rem}.desk-profile-sheet::before{display:none}#profile .section-head{margin:0}#profile .profile-grid{display:contents}#profile .profile-photo{width:clamp(5rem,min(24vw,25svh),8rem)}#profile .profile-copy{grid-column:1/-1}}
+    @media(max-height:460px) and (min-width:621px){.desk-stage{padding-block:.75rem}.desk-profile-sheet{padding-block:.75rem}#profile .section-kicker{margin-bottom:.15rem}}
+    @media(forced-colors:active){.desk-profile-sheet,.desk-profile-sheet::before,#journey .journey-caption,#cats .cat-card,.works-overview h2{border-color:CanvasText}}
   </style>
 </head>
 <body>
   <main>
     <section class="hero-art" id="top"><img src="assets/cats-watercolor-hero-v2.png" alt="窓辺でのんびり過ごす、とろろとまつたけの水彩画"></section>
     <section class="profile shell" id="profile">
-      <div class="section-head"><p class="section-kicker">PROFILE</p><h1>プロフィール</h1></div>
-      <div class="profile-grid">
-        <figure class="profile-photo"><img src="assets/profile-akira.jpg" alt="マイクを持って話しているプロフィール写真"></figure>
-        <div class="profile-copy">
-          <p class="profile-lead">基幹業務システムのITエンジニアとして約5年、開発や運用に携わりました。その後は人事・採用へ移り、スタートアップから大手コンサルティングファームまで、幅広い企業の採用を支援してきました。</p>
-          <p>現在はProgateでタレントコンシェルジュとして、学習者の方々をサポートしています。個人でも、日々の生活で「こういうものが欲しい」と思ったことをきっかけに、iPhoneアプリやWebアプリをつくっています。</p>
-          <dl class="career-list">
-            <div><dt>ITエンジニア</dt><dd>基幹業務システムの開発・運用／約5年</dd></div>
-            <div><dt>人事・採用</dt><dd>スタートアップから大手コンサルまで採用を支援</dd></div>
-            <div><dt>現在</dt><dd>Progate タレントコンシェルジュ／学習者サポート</dd></div>
-          </dl>
+      <div class="desk-stage">
+        <div class="desk-profile-sheet">
+          <div class="section-head"><p class="section-kicker">PROFILE</p><h1>プロフィール</h1></div>
+          <div class="profile-grid">
+            <figure class="profile-photo"><img src="assets/profile-akira.jpg" alt="マイクを持って話しているプロフィール写真"></figure>
+            <div class="profile-copy">
+              <p class="profile-lead">基幹業務システムのITエンジニアとして約5年、開発や運用に携わりました。その後は人事・採用へ移り、スタートアップから大手コンサルティングファームまで、幅広い企業の採用を支援してきました。</p>
+              <p>現在はProgateでタレントコンシェルジュとして、学習者の方々をサポートしています。個人でも、日々の生活で「こういうものが欲しい」と思ったことをきっかけに、iPhoneアプリやWebアプリをつくっています。</p>
+              <dl class="career-list">
+                <div><dt>ITエンジニア</dt><dd>基幹業務システムの開発・運用／約5年</dd></div>
+                <div><dt>人事・採用</dt><dd>スタートアップから大手コンサルまで採用を支援</dd></div>
+                <div><dt>現在</dt><dd>Progate タレントコンシェルジュ／学習者サポート</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
       <section class="journey" id="journey" aria-label="北海道から東京を経て新潟へ移動する地図">
